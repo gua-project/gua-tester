@@ -2,6 +2,7 @@
   "name": "gua-visual-report-viewer",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
