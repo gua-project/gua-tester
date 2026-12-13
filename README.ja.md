@@ -91,7 +91,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Godot Gua tests
-        uses: gua-project/gua-tester/godot@f68d04d26ebe0751f4a0b307cf3afa178684f487
+        uses: gua-project/gua-tester/godot@v3.3
         with:
           project-path: game
           test-project: tests/GuaTester.Tests.csproj
