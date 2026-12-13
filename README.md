@@ -1,7 +1,7 @@
 # Gua Tester Actions
 
 > [!IMPORTANT]
-> **From 2026-10-01, all users must update gua-tester to v3.2** because Gua has moved to `gua-project/gua` (and this action repository to `gua-project/gua-tester`). Update every action and reusable workflow reference to `gua-project/gua-tester/...@v3.2` as shown below. This requirement is for **gua-tester**, not the Gua library version.
+> Since the 2026-10-01 migration, use `gua-project/gua-tester`. The examples pin the commit that added native capability checks after v3.2. They use the standard Gua 1.5.4 addon and UPM. Game Build SDK candidates are distributed separately.
 
 English | [日本語](README.ja.md)
 
@@ -12,10 +12,10 @@ This repository is not a sample game repository. It provides a Godot composite
 action, a Unity reusable workflow, and engine-neutral visual report tooling for
 consumer repositories.
 
-## Gua v1.2.0: choose a package that supports remote tests
+## Gua v1.5.4: choose a package that supports remote tests
 
 Gua's library version and this Actions repository's revision are separate.
-Pin the addon/UPM and `Gua.Testing.Godot` or `Gua.Testing.Unity` to **1.2.0** together.
+Pin the addon/UPM and `Gua.Testing.Godot` or `Gua.Testing.Unity` to **1.5.4** together.
 Pin an action/workflow revision containing this integration too: selecting a new
 Gua library does not add new checks or inputs to an older action tag.
 
@@ -27,12 +27,12 @@ Gua library does not add new checks or inputs to an older action tag.
 | AI-player-enabled user-facing release | `ai-player` | Explicitly enabled; fixed Player ceiling |
 
 Debug/Release describes how code is built; the purpose above is a separate choice.
-The public v1.2.0 test SDK addon and UPM are **development builds with remote access
+The public v1.5.4 test SDK addon and UPM are **development builds with remote access
 explicitly enabled**, including the binaries named Release. They are not ordinary
 release packages without remote control. Native source builds require
 `GUA_ENABLE_REMOTE_AUTOMATION=ON` with the appropriate `GUA_DISTRIBUTION_FLAVOR`.
 Changing a game-side `#if`, environment variable, or Player profile cannot add
-remote code to a precompiled library. See the [Gua build guide](https://gua.orizika.com/remote-builds/).
+remote code to a precompiled library. See the [Gua build guide](https://github.com/gua-project/gua/blob/gua-v1.5.4/protocol/specs/remote-build-variants.md).
 
 The all-in-one Godot action reads the actually loaded native build-info before
 running tests. An addon without remote capability fails with an explanation,
@@ -94,17 +94,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Godot Gua tests
-        uses: gua-project/gua-tester/godot@v3.2
+        uses: gua-project/gua-tester/godot@f68d04d26ebe0751f4a0b307cf3afa178684f487
         with:
           project-path: game
           test-project: tests/GuaTester.Tests.csproj
           godot-version: "4.7"
           godot-status: stable
           # Pin the addon to the test SDK version for reproducible tests.
-          gua-plugin-tag: gua-v1.2.0
+          gua-plugin-tag: gua-v1.5.4
 ```
 
-Pin production workflows to `@v3.2`. The root action was removed in v2; see the
+The root action was removed in v2; see the
 [v2 migration](#v2-migration) section.
 
 ## Godot Action Inputs
@@ -120,7 +120,7 @@ Pin production workflows to `@v3.2`. The root action was removed in v2; see the
 - `dotnet-version`: Default: `10.0.x`
 - `gua-source-commit`: Optional expected native source SHA (40 lowercase hex); empty resolves the release tag. For mirrored assets, specify the original Gua source commit.
 - `gua-repository`: Default: `gua-project/gua`
-- `gua-plugin-tag`: Specific Gua release tag, such as `gua-v1.2.0`. By
+- `gua-plugin-tag`: Specific Gua release tag, such as `gua-v1.5.4`. By
   default, the latest stable `gua-v*` release containing a matching addon asset
   is used. Legacy `godot-plugin-*` releases remain as a fallback.
 - `gua-plugin-asset-pattern`: Default: `gua-godot-addon-*.zip`. The default also accepts the legacy Windows addon name for older Gua tags.
@@ -134,7 +134,7 @@ You can also use the smaller actions separately.
 ### setup-godot
 
 ```yaml
-- uses: gua-project/gua-tester/setup-godot@v3.2
+- uses: gua-project/gua-tester/setup-godot@f68d04d26ebe0751f4a0b307cf3afa178684f487
   with:
     godot-version: "4.7"
     godot-status: stable
@@ -145,11 +145,11 @@ This sets the `GODOT_EXECUTABLE` environment variable.
 ### link-gua-gdscript-addon
 
 ```yaml
-- uses: gua-project/gua-tester/link-gua-gdscript-addon@v3.2
+- uses: gua-project/gua-tester/link-gua-gdscript-addon@f68d04d26ebe0751f4a0b307cf3afa178684f487
   with:
     project-path: game
     # Pin the addon to the test SDK version.
-    gua-plugin-tag: gua-v1.2.0
+    gua-plugin-tag: gua-v1.5.4
 ```
 
 This downloads the released `gua-project/gua` Godot plugin asset and copies its
@@ -172,7 +172,7 @@ on:
 jobs:
   unity:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    uses: gua-project/gua-tester/.github/workflows/unity.yml@v3.2
+    uses: gua-project/gua-tester/.github/workflows/unity.yml@f68d04d26ebe0751f4a0b307cf3afa178684f487
     with:
       project-path: game
       scene-path: Assets/Scenes/Title.unity
@@ -180,7 +180,7 @@ jobs:
       artifact-key: game
       platform: LinuxX64
       unity-version: auto
-      gua-tag: gua-v1.2.0
+      gua-tag: gua-v1.5.4
     secrets:
       UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
       UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
@@ -204,6 +204,9 @@ inputs are `platform` (`WindowsX64`), `unity-version` (`auto`), `gua-repository`
 overrides used when the project and tests come from another repository.
 Use a matrix value or another stable caller-specific value for `artifact-key`
 when the reusable workflow is invoked more than once in the same workflow run.
+
+The workflow on this branch exposes `player-artifact-id` for downstream jobs.
+The pinned revision in the example predates this output.
 
 The workflow installs the released `com.link1345.gua-*.tgz` as an embedded UPM
 package, builds the requested rendered Mono Player, and sets both
@@ -229,15 +232,16 @@ not install Astro, Node.js, or npm dependencies.
 ```yaml
 - name: Run Godot Gua tests
   id: gua-tests
-  uses: gua-project/gua-tester/godot@v3.2
+  uses: gua-project/gua-tester/godot@f68d04d26ebe0751f4a0b307cf3afa178684f487
   with:
     project-path: game
     test-project: tests/GuaTester.Tests.csproj
+    gua-plugin-tag: gua-v1.5.4
 
 - name: Prepare latest main visual report
   id: visual-report
   if: always() && github.event_name != 'pull_request'
-  uses: gua-project/gua-tester/visual-report@v3.2
+  uses: gua-project/gua-tester/visual-report@f68d04d26ebe0751f4a0b307cf3afa178684f487
   with:
     artifact-path: artifacts/gua
     test-outcome: ${{ steps.gua-tests.outcome }}
@@ -298,7 +302,7 @@ Example test project:
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <PackageReference Include="Gua.Testing.Godot" Version="1.2.0" />
+    <PackageReference Include="Gua.Testing.Godot" Version="[1.5.4]" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="NUnit" Version="4.3.2" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

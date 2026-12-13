@@ -63,11 +63,14 @@ Assert-True (!$buildUpload.Contains('${{ inputs.project-path }}')) "Unity build 
 $testUpload = $unityWorkflow.Substring($unityWorkflow.IndexOf("- name: Upload Unity test artifacts"))
 Assert-True (!$testUpload.Contains('${{ inputs.artifact-path }}')) "Unity artifact upload must not use the raw artifact-path input."
 
+$actionRevision = 'f68d04d26ebe0751f4a0b307cf3afa178684f487'
 foreach ($readme in @("README.md", "README.ja.md")) {
     $content = Get-Content -LiteralPath (Join-Path $root $readme) -Raw
     Assert-True ($content.IndexOf('2026-10-01') -lt $content.IndexOf('## Godot')) "$readme must prominently document the migration date."
-    Assert-True ($content.Contains("gua-project/gua-tester/godot@v3.2")) "$readme does not document the v3.2 Godot action."
-    Assert-True ($content.Contains("gua-project/gua-tester/.github/workflows/unity.yml@v3.2")) "$readme does not document the v3.2 Unity reusable workflow."
+    Assert-True ($content.Contains("gua-project/gua-tester/godot@$actionRevision")) "$readme does not document the pinned Godot action."
+    Assert-True ($content.Contains("gua-project/gua-tester/.github/workflows/unity.yml@$actionRevision")) "$readme does not document the pinned Unity reusable workflow."
+    Assert-True ($content.Contains('gua-plugin-tag: gua-v1.5.4')) "$readme must pin the Godot addon to 1.5.4."
+    Assert-True ($content.Contains('gua-tag: gua-v1.5.4')) "$readme must pin the Unity UPM to 1.5.4."
     Assert-True ($content.Contains('artifact-key: game')) "$readme does not document the required artifact-key."
     Assert-True ($content.Contains('UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}')) "$readme does not map UNITY_SERIAL."
 }

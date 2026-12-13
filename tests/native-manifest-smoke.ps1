@@ -12,7 +12,7 @@ $nativeRoot = Join-Path $target $native
 $proofPath = Join-Path $nativeRoot 'gua-build-manifest.json'
 $original = [IO.File]::ReadAllText($proofPath)
 $sourceCommit = ($original | ConvertFrom-Json).build.sourceCommit
-$expectedVersion = '1.2.0'
+$package = Get-Content -LiteralPath (Join-Path $target 'package.json') -Raw | ConvertFrom-Json
 $saved = $env:GUA_TEST_VARIANT
 $env:GUA_TEST_VARIANT = 'development'
 function Assert-Rejected([scriptblock]$Mutation, [string]$Name) {

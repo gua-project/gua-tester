@@ -45,7 +45,7 @@ try {
         throw "Embedded-package installation did not preserve unrelated dependencies."
     }
     Write-Host "Verified Unity release resolution, extraction, managed/native plugins, package version and manifest migration."
-    if ($GuaTag -eq 'gua-v1.2.0') {
+    if ($GuaTag -in @('gua-v1.2.0', 'gua-v1.5.4')) {
         & (Join-Path $PSScriptRoot 'native-manifest-smoke.ps1') -PackagePath (Resolve-Path 'unity/Packages/com.link1345.gua').Path -Platform $platform
     }
 } finally {

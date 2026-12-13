@@ -4,12 +4,12 @@
     "net10.0": {
       "Gua.Testing.Godot": {
         "type": "Direct",
-        "requested": "[1.2.0, )",
-        "resolved": "1.2.0",
-        "contentHash": "yVycThp+8gaUN7p2GcHZgKjQzn8k55YnbDW1XARFtJXeKKk2Sm+ffI5S7eIVRyqA8uEGdSKJZtAUddcbJGXj+g==",
+        "requested": "[1.5.4, 1.5.4]",
+        "resolved": "1.5.4",
+        "contentHash": "BUmXGpQhVri0LaBE3haSqenTm4H2b5vipXynPzjL6SfP4jW5un0uESQQcwsGkOQMmh7CMPfr5JVgMNHA1/G1Wg==",
         "dependencies": {
-          "Gua.Core": "1.2.0",
-          "Gua.Testing": "1.2.0"
+          "Gua.Core": "1.5.4",
+          "Gua.Testing": "1.5.4"
         }
       },
       "Microsoft.NET.Test.Sdk": {
@@ -36,15 +36,15 @@
       },
       "Gua.Core": {
         "type": "Transitive",
-        "resolved": "1.2.0",
-        "contentHash": "ZNautm6lex5qmUikwy8Rd8z4A80o1GvgY7STx309hmGVcIRJY8TZ4BgEU7ZnH5R37FRsplKFVRHwP/EtDZD3qw=="
+        "resolved": "1.5.4",
+        "contentHash": "aYMNEH8ln6aDeMnhSWQ0bUZFjWaPsS09koLOEzfeOIPDWR8pte9YVjW6RIXUsCjuvnDIrSTyYtLfiajLMhYOBw=="
       },
       "Gua.Testing": {
         "type": "Transitive",
-        "resolved": "1.2.0",
-        "contentHash": "DM2x9Y8BX6yuOrRw96KHkV6KLXmmSRmHLqOA+vZDERHqssJKwOQ8xVpGRV2MVoT0cJFYGpb5yMYzjFgSCRHTrg==",
+        "resolved": "1.5.4",
+        "contentHash": "Rmub+FL+RLotcl2sQ6O4FQwN79c1qBkJIPTU/vnO7Cc4mIbiPlsScnBxtRlnEy8Ll3wwwwjTPQwrHbihEd6QNw==",
         "dependencies": {
-          "Gua.Core": "1.2.0",
+          "Gua.Core": "1.5.4",
           "JsonSchema.Net": "7.3.4"
         }
       },
