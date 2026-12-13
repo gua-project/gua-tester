@@ -2,6 +2,10 @@ name: Gua Unity Tests
 
 on:
   workflow_call:
+    outputs:
+      player-artifact-id:
+        description: Artifact ID of the built Unity Player.
+        value: ${{ jobs.build-player.outputs.player-artifact-id }}
     inputs:
       project-path:
         description: Path to the consumer Unity project.
@@ -94,6 +98,8 @@ permissions:
 
 jobs:
   build-player:
+    outputs:
+      player-artifact-id: ${{ steps.upload-player.outputs.artifact-id }}
     name: Build Unity ${{ inputs.platform }} Player
     runs-on: ubuntu-latest
     steps:
@@ -379,6 +385,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload Unity Player
+        id: upload-player
         uses: actions/upload-artifact@v4
         with:
           name: gua-unity-player-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.artifact-key }}

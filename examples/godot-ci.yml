@@ -20,18 +20,18 @@ jobs:
 
       - name: Run Godot Gua tests
         id: gua-tests
-        uses: gua-project/gua-tester/godot@v3.2
+        uses: gua-project/gua-tester/godot@f68d04d26ebe0751f4a0b307cf3afa178684f487
         with:
           project-path: game
           test-project: tests/GuaTester.Tests.csproj
           godot-version: "4.7"
           godot-status: stable
           # Pin the addon to the test SDK version for reproducible tests.
-          gua-plugin-tag: gua-v1.2.0
+          gua-plugin-tag: gua-v1.5.4
 
       - name: Upload pull-request visual failures
         if: failure() && github.event_name == 'pull_request'
-        uses: gua-project/gua-tester/visual-report@v3.2
+        uses: gua-project/gua-tester/visual-report@f68d04d26ebe0751f4a0b307cf3afa178684f487
         with:
           artifact-path: artifacts/gua
           test-outcome: ${{ steps.gua-tests.outcome }}
@@ -41,7 +41,7 @@ jobs:
       - name: Prepare latest main visual report
         id: pages-report
         if: always() && github.event_name != 'pull_request'
-        uses: gua-project/gua-tester/visual-report@v3.2
+        uses: gua-project/gua-tester/visual-report@f68d04d26ebe0751f4a0b307cf3afa178684f487
         with:
           artifact-path: artifacts/gua
           test-outcome: ${{ steps.gua-tests.outcome }}

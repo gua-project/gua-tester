@@ -1,7 +1,7 @@
 # Gua Tester Actions
 
 > [!IMPORTANT]
-> **2026-10-01から、すべての利用者はgua-testerをv3.2へ更新してください。** Guaの`gua-project/gua`への移管（このActions repoも`gua-project/gua-tester`へ移管）への対応が必要です。すべてのActionとreusable workflowの参照を、以下の例のように`gua-project/gua-tester/...@v3.2`へ変更してください。更新対象は**gua-tester**であり、Guaライブラリのバージョンではありません。
+> 2026-10-01 の移管以降は `gua-project/gua-tester` を使用します。以下の例では v3.2 の後にネイティブの検証機能を取り込んだコミットを指定し、Gua 1.5.4 の通常版 addon と UPM を使います。Game Build SDK 候補は別途配布されています。
 
 [English](README.md) | 日本語
 
@@ -12,10 +12,10 @@ GitHub Actions部品群です。
 composite Action、Unityのreusable workflow、engine共通のVisual report機能を
 提供します。
 
-## Gua v1.2.0：遠隔テストに使える配布物を選ぶ
+## Gua v1.5.4：遠隔テストに使える配布物を選ぶ
 
 Gua ライブラリのバージョンと、この Actions リポジトリのリビジョンは別です。
-addon／UPM と `Gua.Testing.Godot` または `Gua.Testing.Unity` を **1.2.0** に揃えます。
+addon／UPM と `Gua.Testing.Godot` または `Gua.Testing.Unity` を **1.5.4** に揃えます。
 この対応を含む Actions／workflow のリビジョンも指定してください。
 Gua ライブラリだけを更新しても、古い Action タグに新しい入力や検査は追加されません。
 
@@ -27,12 +27,12 @@ Gua ライブラリだけを更新しても、古い Action タグに新しい�
 | AIプレイヤー対応の配布用 | `ai-player` | 明示的に有効化。Player 権限が上限で固定 |
 
 Debug／Release はコードのビルド方法で、上の用途とは別に選びます。
-公開 v1.2.0 のテスト SDK addon と UPM は、**遠隔操作を明示的に有効にした開発用**です。
+公開 v1.5.4 のテスト SDK addon と UPM は、**遠隔操作を明示的に有効にした開発用**です。
 Release という名前のファイルも含みますが、遠隔操作のない通常配布用とは異なります。
 native をソースからビルドする際は、用途に合う `GUA_DISTRIBUTION_FLAVOR` と
 `GUA_ENABLE_REMOTE_AUTOMATION=ON` が必要です。ゲーム側の `#if`、環境変数、Player profile
 だけでは、既製ライブラリに含まれない遠隔コードを追加できません。
-詳しくは [Gua の用途別ビルド設定](https://gua.orizika.com/ja/remote-builds/) を参照してください。
+詳しくは [Gua の用途別ビルド設定](https://github.com/gua-project/gua/blob/gua-v1.5.4/docs/remote-build-variants.ja.md) を参照してください。
 
 Godot の一括 Action は、実際に読み込んだ native の build-info をテスト前に確認します。
 遠隔機能がなければ、接続タイムアウトを待たずに理由を示して停止します。
@@ -91,17 +91,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Godot Gua tests
-        uses: gua-project/gua-tester/godot@v3.2
+        uses: gua-project/gua-tester/godot@v3.3
         with:
           project-path: game
           test-project: tests/GuaTester.Tests.csproj
           godot-version: "4.7"
           godot-status: stable
           # テスト SDK と同じ版に固定します。
-          gua-plugin-tag: gua-v1.2.0
+          gua-plugin-tag: gua-v1.5.4
 ```
 
-本番workflowは`@v3.2`へ固定してください。v2ではroot Actionを削除しています。
+v2ではroot Actionを削除しています。
 移行方法は[v2への移行](#v2への移行)を参照してください。
 
 ## Godot Action inputs
@@ -115,7 +115,7 @@ jobs:
 - `godot-executable-suffix`: Windows向け後方互換override。Linux／macOSは公式archive名を自動選択
 - `dotnet-version`: 既定値 `10.0.x`
 - `gua-repository`: 既定値 `gua-project/gua`
-- `gua-plugin-tag`: `gua-v1.2.0` などの特定の Gua リリースタグ。省略時は
+- `gua-plugin-tag`: `gua-v1.5.4` などの特定の Gua リリースタグ。省略時は
   対象 addon asset を含む最新安定版の `gua-v*` リリースを使います。旧形式の
   `godot-plugin-*` リリースにもフォールバックします。
 - `gua-plugin-asset-pattern`: 既定値 `gua-godot-addon-*.zip`。既定設定では、古いGuaタグのWindowsアドオン名も後方互換として受け付けます。
@@ -129,7 +129,7 @@ jobs:
 ### setup-godot
 
 ```yaml
-- uses: gua-project/gua-tester/setup-godot@v3.2
+- uses: gua-project/gua-tester/setup-godot@f68d04d26ebe0751f4a0b307cf3afa178684f487
   with:
     godot-version: "4.7"
     godot-status: stable
@@ -140,11 +140,11 @@ jobs:
 ### link-gua-gdscript-addon
 
 ```yaml
-- uses: gua-project/gua-tester/link-gua-gdscript-addon@v3.2
+- uses: gua-project/gua-tester/link-gua-gdscript-addon@f68d04d26ebe0751f4a0b307cf3afa178684f487
   with:
     project-path: game
     # テスト SDK と同じ版に固定します。
-    gua-plugin-tag: gua-v1.2.0
+    gua-plugin-tag: gua-v1.5.4
 ```
 
 `gua-project/gua` の Godot plugin リリース asset をダウンロードし、その中の
@@ -167,7 +167,7 @@ on:
 jobs:
   unity:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    uses: gua-project/gua-tester/.github/workflows/unity.yml@v3.2
+    uses: gua-project/gua-tester/.github/workflows/unity.yml@f68d04d26ebe0751f4a0b307cf3afa178684f487
     with:
       project-path: game
       scene-path: Assets/Scenes/Title.unity
@@ -175,7 +175,7 @@ jobs:
       artifact-key: game
       platform: LinuxX64
       unity-version: auto
-      gua-tag: gua-v1.2.0
+      gua-tag: gua-v1.5.4
     secrets:
       UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
       UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
@@ -198,6 +198,9 @@ Gua v1.0.4以降には、Linux／macOS platformで必要なcross-platform native
 同じworkflow runから複数回呼び出す場合は、matrix値など呼び出し元で一意になる値を
 `artifact-key`へ指定してください。
 
+このブランチの workflow では、後続ジョブで Player を取得するための出力 `player-artifact-id` を利用できます。
+上の例で固定したコミットは、この出力の追加前のものです。
+
 workflowは配布済み`com.link1345.gua-*.tgz`をembedded UPM packageとして配置し、
 指定したrendered Mono Playerをビルドします。テスト時は`GUA_UNITY_PLAYER`と
 `GUA_UNITY_ARTIFACT_PLAYER`を設定し、Unity build log、Player、TRX、Gua診断・
@@ -219,15 +222,16 @@ Astro製静的Viewerと合わせて、Pages artifactまたは通常のworkflow a
 ```yaml
 - name: Run Godot Gua tests
   id: gua-tests
-  uses: gua-project/gua-tester/godot@v3.2
+  uses: gua-project/gua-tester/godot@f68d04d26ebe0751f4a0b307cf3afa178684f487
   with:
     project-path: game
     test-project: tests/GuaTester.Tests.csproj
+    gua-plugin-tag: gua-v1.5.4
 
 - name: Prepare latest main visual report
   id: visual-report
   if: always() && github.event_name != 'pull_request'
-  uses: gua-project/gua-tester/visual-report@v3.2
+  uses: gua-project/gua-tester/visual-report@f68d04d26ebe0751f4a0b307cf3afa178684f487
   with:
     artifact-path: artifacts/gua
     test-outcome: ${{ steps.gua-tests.outcome }}
@@ -286,7 +290,7 @@ Godot project へコピーします。旧形式の `godot-plugin-*` リリース
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <PackageReference Include="Gua.Testing.Godot" Version="1.2.0" />
+    <PackageReference Include="Gua.Testing.Godot" Version="[1.5.4]" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="NUnit" Version="4.3.2" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

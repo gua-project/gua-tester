@@ -24,13 +24,13 @@ jobs:
     uses: ./.github/workflows/unity.yml
     with:
       checkout-repository: gua-project/gua
-      checkout-ref: 2e12fb3cfdf822418f349515027d6f620c5ee63b # gua-v1.2.0
+      checkout-ref: cb3e80c16a29e346d989b60518e0b53fe2c8b302 # gua-v1.5.4
       project-path: examples/unity-smoke
       scene-path: Assets/Scenes/GuaUnityFixture.unity
       test-project: bindings/dotnet/tests/Gua.Unity.Integration.Tests/Gua.Unity.Integration.Tests.csproj
       artifact-key: unity-smoke
       unity-version: 6000.5.3f1
-      gua-tag: gua-v1.2.0
+      gua-tag: gua-v1.5.4
       gua-build-variant: development
       artifact-path: artifacts/gua
     secrets:
@@ -38,3 +38,30 @@ jobs:
       UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
       UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
       UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+
+  unity-nuget-smoke:
+    needs: unity-smoke
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: gua-project/gua
+          ref: cb3e80c16a29e346d989b60518e0b53fe2c8b302 # gua-v1.5.4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Require the Player artifact from the build
+        if: needs.unity-smoke.outputs.player-artifact-id == ''
+        shell: pwsh
+        run: throw 'Unity build did not return a Player artifact ID.'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.unity-smoke.outputs.player-artifact-id }}
+          merge-multiple: true
+          path: artifacts/unity-player
+      - name: Exercise the built Player with the published Gua.Testing.Unity package
+        shell: pwsh
+        run: |
+          $sourceCommit = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the checked-out Gua commit.' }
+          dotnet run --project examples/distribution-unity-consumer/Consumer.csproj -c Release -p:GuaDistributionVersion=1.5.4 -- player "$PWD/artifacts/unity-player/GuaPlayer.exe" examples/unity-smoke artifacts/consumer $sourceCommit

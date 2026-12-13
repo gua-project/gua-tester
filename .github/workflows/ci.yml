@@ -27,13 +27,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: ./tests/release-integration-smoke.ps1 -GuaTag gua-v1.2.0
+      - name: Test Gua 1.5.4 installers and native manifest
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./tests/release-integration-smoke.ps1 -GuaTag gua-v1.5.4
       - name: Test legacy release installer compatibility
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: ./tests/release-integration-smoke.ps1 -GuaTag gua-v1.0.10
 
-  godot-v120-smoke:
+  godot-v154-smoke:
     strategy:
       fail-fast: false
       matrix:
@@ -43,12 +48,12 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Test v1.2.0 package through the consumer action
+      - name: Test v1.5.4 package through the consumer action
         uses: ./godot
         with:
           project-path: tests/fixtures/godot
           test-project: tests/fixtures/GodotRemote.Tests/GodotRemote.Tests.csproj
-          gua-plugin-tag: gua-v1.2.0
+          gua-plugin-tag: gua-v1.5.4
       - name: Test remote preflight failure messages
         shell: pwsh
         run: ./tests/remote-preflight-smoke.ps1
